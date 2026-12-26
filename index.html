@@ -22,8 +22,8 @@
 @font-face{font-family:Besley;src:url(fonts/besley-latin-wght-normal.woff2) format("woff2");font-weight:400 900;font-display:swap;ascent-override:86%;descent-override:26%;line-gap-override:0%}
 @font-face{font-family:Familjen;src:url(fonts/familjen-grotesk-latin-wght-normal.woff2) format("woff2");font-weight:400 700;font-display:swap}
 @font-face{font-family:Familjen;src:url(fonts/familjen-grotesk-latin-ext-wght-normal.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+20B9}
-/* 1rem is 16px up to a 1440px window, then grows with it, so wide screens and zoomed-out views keep the same composition. Use rem for sizes, px only in media queries and inside SVG drawings. */
-:root{font-size:max(16px,min(100vw/90,2.4vh));--gut:clamp(1.125rem,5vw,4.5rem);color-scheme:light;--wall:#ced0cd;--ink:#131b31;--navy:#1b2a50;--hi:#e4f53a;--soft:#424a5c;--line:#a3a8a7;--up:0 .0625rem .125rem #131b3130,0 1.5rem 2.25rem -1.25rem #131b3185}
+/* 1rem is about 17px on a laptop. On wider views it grows much more slowly than the window, so zooming out shows more of the page while --w (content width) widens to keep it filled. Use rem for sizes, px only in media queries and inside SVG drawings. */
+:root{font-size:max(16px,min(100vw/90,17px + (100vw - 1530px)*.003,2.4vh),100vw/160);--gut:clamp(1.125rem,5vw,4.5rem);--w:max(76.25rem,min(100vw - 14rem,112rem));color-scheme:light;--wall:#ced0cd;--ink:#131b31;--navy:#1b2a50;--hi:#e4f53a;--soft:#424a5c;--line:#a3a8a7;--up:0 .0625rem .125rem #131b3130,0 1.5rem 2.25rem -1.25rem #131b3185}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:4.75rem}
 body{margin:0;background:var(--wall) url(img/concrete.webp) 50% 0/max(100vw,80.5rem) auto;color:var(--ink);font:1.0625rem/1.5 Familjen,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
@@ -32,7 +32,7 @@ h2{font-size:clamp(2.375rem,5.4vw,4.125rem);line-height:1;letter-spacing:-.03em;
 h3{font-size:1.375rem;line-height:1.2;font-weight:700}
 a{color:inherit;text-underline-offset:.25rem}
 mark{color:var(--ink);background:linear-gradient(var(--hi),var(--hi)) no-repeat 0 0/100% 100%;padding:0 .12em;margin:0 -.12em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.pad{padding:clamp(3.5rem,7vw,6.25rem) var(--gut) 0}.pad>*{max-width:76.25rem;margin-inline:auto}
+.pad{padding:clamp(3.5rem,7vw,6.25rem) var(--gut) 0}.pad>*{max-width:var(--w);margin-inline:auto}
 .paper{--p:clamp(1.5rem,3.4vw,3rem);background:#fff;padding:var(--p);box-shadow:var(--up)}
 :focus-visible{outline:.1875rem solid var(--navy);outline-offset:.1875rem}
 @media screen and (prefers-reduced-motion:no-preference){.ink .paper mark{background-size:0 100%;transition:background-size .6s cubic-bezier(.3,.6,.3,1)}.ink .paper mark.on{background-size:100% 100%}}
@@ -43,72 +43,80 @@ mark{color:var(--ink);background:linear-gradient(var(--hi),var(--hi)) no-repeat 
 
 <style>
 .top{background:var(--navy);color:#fff;overflow-x:clip}
-header{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.74fr);column-gap:clamp(1.75rem,4vw,4rem);max-width:85.25rem;margin:auto;padding-left:var(--gut)}
-.role i{font-style:normal}
-.say{padding:clamp(2.25rem,4.6vw,4rem) 0;display:flex;flex-direction:column;justify-content:center}
+header{--ph:min(34vw,17rem + 17vw);display:grid;grid-template-columns:minmax(0,1fr) var(--ph);column-gap:clamp(1.75rem,3.4vw,4rem);padding-left:max(var(--gut),calc((100% - var(--w))/2))}
+.say{padding:clamp(1.75rem,2.6vw,3.5rem) 0;display:flex;flex-direction:column;justify-content:center}
 nav{position:sticky;top:0;z-index:9;background:#fff;box-shadow:0 .125rem 0 var(--ink)}
-nav ul{display:flex;align-items:center;gap:clamp(.25rem,1vw,.875rem);max-width:85.25rem;margin:auto;padding:0 var(--gut)}
+nav ul{display:flex;align-items:center;gap:clamp(.25rem,1vw,.875rem);max-width:calc(var(--w) + 2*var(--gut));margin:auto;padding:0 var(--gut)}
 nav li:first-child{margin-left:-.875rem}nav li:last-child{margin-left:auto}
 nav a{display:block;padding:0 .875rem;margin:.75rem 0;font-size:1.25rem;line-height:2.875rem;font-weight:700;letter-spacing:-.01em;text-decoration:none;transition:background .15s}
 nav a:hover,nav a[aria-current]{background:var(--hi)}
 nav li:last-child a{background:var(--navy);color:#fff;padding:0 1.5rem}nav li:last-child a:hover,nav li:last-child a[aria-current]{background:var(--hi);color:var(--ink)}
-h1{font:800 clamp(3.5rem,8.3vw,7.375rem)/.96 Besley,Georgia,serif;letter-spacing:-.035em;margin:0 0 0 -.03em}
-.role{font-size:clamp(1.25rem,2vw,1.6875rem);line-height:1.36;font-weight:500;letter-spacing:-.01em;margin-top:clamp(1rem,1.8vw,1.5rem)}
-.first{margin-top:clamp(1.75rem,3.4vw,2.875rem)}
-.first blockquote{font:500 clamp(1.4375rem,2.35vw,2rem)/1.26 Besley,Georgia,serif;letter-spacing:-.015em;text-wrap:pretty}
-.who{margin-top:.75rem;font-size:1.0625rem;line-height:1.35;color:#d5dbe8}.who b{color:#fff}
-.go{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:clamp(1.5rem,2.6vw,2.125rem)}
+h1{font:800 clamp(3.5rem,8vw,8.5rem)/.96 Besley,Georgia,serif;letter-spacing:-.035em;margin:0 0 0 -.03em}
+.edu{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:clamp(1.125rem,1.7vw,1.75rem)}
+.edu li{display:flex;align-items:center;gap:.875rem;padding:.6875rem 1.25rem .6875rem .875rem;background:#fff;color:var(--ink);font-size:1.0625rem;line-height:1.3}
+.edu img{flex:none;width:2.875rem;height:2.875rem;object-fit:contain}.edu b{display:block;font-size:1.3125rem;line-height:1.2;letter-spacing:-.015em}
+.lead{margin-top:clamp(1.25rem,2.1vw,2.5rem);max-width:28em;font-size:clamp(1.375rem,2.1vw,2.1875rem);line-height:1.24;letter-spacing:-.02em;font-weight:700;text-wrap:balance}
+.go{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:clamp(1.375rem,2.1vw,2.5rem)}
 .btn{display:inline-flex;align-items:center;min-height:3.125rem;padding:0 1.375rem;border:.125rem solid var(--ink);font:700 1.0625rem Familjen,Arial,sans-serif;text-decoration:none;color:var(--ink);background:none;cursor:pointer}
 .top .btn{border-color:#fff;color:#fff}.top .btn.on,.top .btn:hover{background:#fff;color:var(--ink)}
-.pic{position:relative;min-height:35rem;background:#e3e5e9}
+.pic{position:relative;min-height:calc(var(--ph)*.853);background:#e3e5e9}
 .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}
 .top :focus-visible{outline-color:#fff}
-.next{background:#fff}
-.next>div{max-width:85.25rem;margin:auto;padding:1.875rem var(--gut);display:flex;flex-wrap:wrap;align-items:center;gap:.875rem clamp(.875rem,1.9vw,1.625rem)}
-.next p{font-size:clamp(1.5625rem,3.7vw,3rem);line-height:1.04;letter-spacing:-.035em;font-weight:700}.next img{width:clamp(11.25rem,23vw,19.5rem);height:auto;flex:none}
-@media(min-width:1364px){.pic{margin-right:max(-6rem,calc((85.25rem - 100vw)/2))}}
-@media(max-width:700px){nav ul{gap:0;justify-content:space-between;padding:0 .625rem}nav li:first-child,nav li:last-child{margin:0}nav a{font-size:clamp(.8125rem,3.75vw,1.0625rem);padding:0 clamp(.3125rem,1.7vw,.75rem);margin:.5rem 0;line-height:2.5rem}nav li:last-child a{padding:0 clamp(.5rem,2.6vw,1rem)}header{grid-template-columns:minmax(0,1fr) 41vw;column-gap:.75rem;grid-template-areas:"id pic" "rest rest";padding-right:0}.say{display:contents}.id{grid-area:id;align-self:end;padding:1.25rem 0 .875rem}.pic{grid-area:pic;min-height:52vw}h1{font-size:clamp(1.6875rem,8.9vw,3.875rem);white-space:nowrap}.role span{display:block}.role br{display:none}.role span+span{margin-top:.375rem}.role i{display:block}.role{font-size:clamp(.875rem,3.9vw,1.25rem);margin-top:.625rem}.rest{grid-area:rest;padding:1.375rem 1.125rem 1.875rem 0}.first{margin-top:0}.next>div{padding-block:1.25rem}}
+.wins{background:#fff}
+.wins ul{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1.5rem clamp(1.25rem,2vw,2.5rem);max-width:calc(var(--w) + 2*var(--gut));margin:auto;padding:1.5rem var(--gut) 1.625rem}
+.wins li{display:grid;grid-template-columns:3rem minmax(0,1fr);gap:.5rem .75rem;align-items:center;align-content:start}
+.wins img,.wins svg{width:3rem;height:3rem;object-fit:contain}
+.wins strong{font-size:clamp(1.5rem,1.95vw,2.125rem);line-height:1.05;letter-spacing:-.03em;white-space:nowrap}
+.wins p{grid-column:1/-1;font-size:1rem;line-height:1.36;color:var(--soft)}.wins b{display:block;color:var(--ink)}
+@media(max-width:1080px){.wins ul{grid-template-columns:minmax(0,1fr);gap:0;padding-block:.5rem}.wins li{grid-template-columns:3rem 9.5rem minmax(0,1fr);gap:1rem;padding-block:.75rem;align-content:center}.wins li+li{border-top:.0625rem solid #dfe2e6}.wins p{grid-column:auto}.wins strong{font-size:1.5rem}}
+@media(max-width:560px){.wins li{grid-template-columns:2.75rem minmax(0,1fr);gap:.125rem .875rem}.wins img,.wins svg{grid-row:1/3;width:2.75rem;height:2.75rem}}
+@media(max-width:700px){nav ul{gap:0;justify-content:space-between;padding:0 .625rem}nav li:first-child,nav li:last-child{margin:0}nav a{font-size:clamp(.8125rem,3.75vw,1.0625rem);padding:0 clamp(.3125rem,1.7vw,.75rem);margin:.5rem 0;line-height:2.5rem}nav li:last-child a{padding:0 clamp(.5rem,2.6vw,1rem)}header{grid-template-columns:minmax(0,1fr) 41vw;column-gap:.75rem;grid-template-areas:"id pic" "rest rest";padding-right:0}.say{display:contents}.id{grid-area:id;align-self:center}.pic{grid-area:pic;min-height:52vw}h1{font-size:clamp(1.5rem,8.5vw,3.875rem);white-space:nowrap}.edu{display:grid;gap:.5rem;margin:0}.edu li{padding-block:.5rem}.rest{grid-area:rest;padding:1.375rem 1.125rem 1.875rem 0}.lead{margin-top:1.25rem;font-size:1.3125rem}.go{gap:.625rem}.go .btn{padding:0 .8125rem;font-size:1rem}}
 .ex{padding-top:clamp(2.75rem,5vw,4.5rem)!important}
 .bar{display:flex;align-items:end;justify-content:space-between;gap:1.25rem}
-.arrows{display:flex;gap:.5rem;flex:none}
+.arrows[hidden]{display:none!important}.arrows{display:flex;gap:.5rem;flex:none}
 .arrows button{width:3rem;height:3rem;border:.125rem solid var(--ink);background:none;color:var(--ink);cursor:pointer;display:grid;place-items:center}
 .arrows svg{width:1.25rem;height:1.25rem}.arrows button:hover:not(:disabled){background:var(--ink);color:#fff}.arrows button:disabled{opacity:.35;cursor:default}
-.track{display:flex;gap:1.25rem;overflow-x:auto;scroll-snap-type:x mandatory;margin:1.375rem calc(-1*var(--gut)) 0!important;max-width:none!important;--in:max(var(--gut),calc((100vw - 76.25rem)/2));padding:.375rem var(--in) 2.125rem;scroll-padding-inline:var(--in);scrollbar-width:thin;scrollbar-color:var(--navy) transparent}
+.track{display:flex;gap:1.25rem;overflow-x:auto;scroll-snap-type:x mandatory;margin:1.375rem calc(-1*var(--gut)) 0!important;max-width:none!important;--in:max(var(--gut),calc((100vw - var(--w))/2));padding:.375rem var(--in) 2.125rem;scroll-padding-inline:var(--in);scrollbar-width:thin;scrollbar-color:var(--navy) transparent}
 .track li{flex:0 0 min(20.5rem,82%);scroll-snap-align:start}
-.track a{display:flex;flex-direction:column;height:100%;background:#fff;text-decoration:none;box-shadow:0 .0625rem .125rem #131b3130,0 .875rem 1.375rem -1rem #131b3180;transition:translate .2s}
+.track li>*{display:flex;flex-direction:column;height:100%;background:#fff;text-decoration:none;box-shadow:0 .0625rem .125rem #131b3130,0 .875rem 1.375rem -1rem #131b3180;transition:translate .2s}
 .track a:hover{translate:0 -.25rem}
 .plate{height:9.375rem;padding:1.625rem 1.5rem 0;display:flex;align-items:center;justify-content:flex-start;gap:.875rem}.plate img{width:auto;height:auto;max-width:100%}
 .plate b{font-size:1.3125rem;line-height:1.1;letter-spacing:-.02em}
 .card{padding:1.25rem 1.375rem 1.375rem;display:flex;flex-direction:column;flex:1;line-height:1.4}
 .card h3{font-size:1.4375rem;letter-spacing:-.015em}.card h3+p{color:var(--soft)}
 .card .hit{font-size:1.25rem;line-height:1.36;font-weight:700;margin:.875rem 0 1.125rem}
-.card small{margin-top:auto;font-size:1rem;line-height:1.35;padding-top:.75rem;border-top:.0625rem solid #dfe2e6}
-.card small b{display:block}
+.card small{margin-top:auto;font-size:1rem;font-weight:600;line-height:1.35;text-decoration:underline;text-underline-offset:.25rem}
+.track .soon{background:var(--navy);color:#fff}.soon mark{margin-right:.04em}.soon .plate{background:#fff}.soon .card h3+p{color:#d5dbe8}
+@media(min-width:2400px){.track li{flex:1 0 15rem}}
 </style>
 <nav aria-label="Sections"><ul><li><a href="#experience">Experience</a></li><li><a href="#cases">Cases</a></li><li><a href="#projects">Projects</a></li><li><a href="#leadership">Leadership</a></li><li><a href="#contact">Contact</a></li></ul></nav>
 <div class="top"><header>
   <div class="say">
-    <div class="id"><h1>Vinayak S</h1>
-    <p class="role"><span>Business Management, <i>XLRI Delhi-NCR</i></span><br><span>Mechanical Engineering, <i>BITS Pilani</i></span></p></div>
+    <div class="id"><h1>Vinayak S</h1></div>
     <div class="rest">
-    <figure class="first">
-      <blockquote>“His maturity in navigating cross-functional collaboration is <mark>remarkable for someone at his stage.</mark>”</blockquote>
-      <figcaption class="who"><b>Siddarth Chowdhary</b>, VP, Products at Disprz</figcaption>
-    </figure>
+    <ul class="edu" aria-label="Education"><li><img src="img/logo-xlri.png" width="300" height="373" alt=""><span><b>XLRI Delhi-NCR</b>Business Management, class of 2028</span></li><li><img src="img/logo-bits.png" width="320" height="321" alt=""><span><b>BITS Pilani</b>Class of 2024</span></li></ul>
+    <p class="lead">On the XLRI Placement Committee, a team of 20 jointly responsible for final placements for 573 students</p>
     <div class="go"><a class="btn on" href="#letters">Read all five references</a><a class="btn" href="#contact">Contact me</a></div></div>
   </div>
   <div class="pic"><img src="img/portrait-hero.jpg" width="1500" height="1800" alt="Vinayak S in a navy suit and black tie"></div>
 </header></div>
-<div class="next"><div><p>Incoming Summer Intern at</p><img src="img/logo-abinbev.png" width="967" height="188" alt="AB InBev"></div></div>
+<section class="wins" id="recognition" aria-label="Recognition"><ul>
+  <li><img src="img/logo-iisc.png" width="428" height="379" alt="IISc Bangalore seal"><strong>AIR 878</strong><p><b>KVPY SA Fellowship, 2019</b>National science fellowship run by IISc Bangalore</p></li>
+  <li><img src="img/logo-xlri.png" width="300" height="373" alt="XLRI crest"><strong>99.67 %ile</strong><p><b>XAT 2026</b>The XLRI entrance test. Also 99.64 %ile in CAT 2025 verbal</p></li>
+  <li><img src="img/logo-aditya-birla.png" width="432" height="256" alt="Aditya Birla Group logo"><strong>Top 20</strong><p><b>Aditya Birla Scholarship, 2026</b>Nominated from 588 students at XLRI</p></li>
+  <li><img src="img/logo-bits.png" width="320" height="321" alt="BITS Pilani seal"><strong>Top of class</strong><p><b>Analytics for Supply Chain</b>With an A grade at BITS Pilani, 2023</p></li>
+  <li><svg viewBox="0 0 24 24" role="img" aria-label="Chess.com logo"><path fill="#5d9948" d="M12 0a3.85 3.85 0 0 0-3.875 3.846A3.84 3.84 0 0 0 9.73 6.969l-2.79 1.85c0 .622.144 1.114.434 1.649H9.83c-.014.245-.014.549-.014.925 0 .025.003.048.006.071-.064 1.353-.507 3.472-3.62 5.842-.816.625-1.423 1.495-1.806 2.533a.33.33 0 0 0-.045.084 8.124 8.124 0 0 0-.39 2.516c0 .1.216 1.561 8.038 1.561s8.038-1.46 8.038-1.561c0-2.227-.824-4.048-2.24-5.133-4.034-3.08-3.586-5.74-3.644-6.838h2.458c.29-.535.434-1.027.434-1.649l-2.79-1.836a3.86 3.86 0 0 0 1.604-3.123A3.873 3.873 0 0 0 13.445.275c-.004-.002-.01.004-.015.004A3.76 3.76 0 0 0 12 0Z"/></svg><strong>99th %ile</strong><p><b>Blitz chess</b>On chess.com, with a peak rating of 1887</p></li>
+</ul></section>
 
 <section id="experience" class="pad ex">
   <div class="bar"><h2>Experience</h2><div class="arrows"><button type="button" data-go="-1" aria-label="Previous jobs"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12.5 3.5 6 10l6.5 6.5"/></svg></button><button type="button" data-go="1" aria-label="More jobs"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7.500 3.500 14 10l-6.500 6.500"/></svg></button></div></div>
   <ul class="track" id="track" tabindex="0" aria-label="Jobs, scroll sideways for more">
-    <li><a href="#disprz"><div class="plate"><img src="img/logo-disprz.png" width="560" height="163" alt="Disprz" style="height:3.625rem;width:auto"></div><div class="card"><h3>Associate Product Manager</h3><p>Feb–May 2026</p><p class="hit"><mark>Doubled new-user NPS</mark> in the first four weeks after launch</p><small><b>Subramanian Viswanathan</b>Co-founder and CEO, wrote my letter</small></div></a></li>
-    <li><a href="#disprz-intern"><div class="plate"><img src="img/logo-disprz.png" width="560" height="163" alt="Disprz" style="height:3.625rem;width:auto"></div><div class="card"><h3>Product Management Intern</h3><p>Jul–Dec 2025</p><p class="hit"><mark>$200k+ in possible sales</mark> opened by profiling 30+ enterprise prospects</p><small><b>Siddarth Chowdhary</b>VP, Products, recommended me</small></div></a></li>
-    <li><a href="#axxela"><div class="plate"><img src="img/logo-axxela.png" width="560" height="460" alt="Axxela" style="height:7rem;width:auto"></div><div class="card"><h3>Fixed Income Analyst</h3><p>Jul 2024–Apr 2025</p><p class="hit"><mark>25,000+ live trades</mark> in UK interest-rate futures</p><small><b>Peeyush Kothari</b>Branch Head, Bangalore, wrote my letter</small></div></a></li>
-    <li><a href="#jiostar"><div class="plate"><img src="img/logo-jiostar.png" width="481" height="228" alt="JioStar" style="height:5.125rem;width:auto"></div><div class="card"><h3>Ad Operations Intern</h3><p>Feb–Jun 2024</p><p class="hit"><mark>20% more campaign delivery</mark> across 50 million+ ad impressions</p><small><b>Vivek Shah</b>VP, Ad Operations, recommended me</small></div></a></li>
-    <li><a href="#gea"><div class="plate"><img src="img/logo-gea.png" width="298" height="298" alt="" style="height:6.5rem;width:auto"><b>Global Entrepreneurship Alliance</b></div><div class="card"><h3>Project Manager, Belgium</h3><p>Jun–Aug 2022</p><p class="hit"><mark>Six exam platforms compared</mark> on ten criteria, then negotiated</p><small><b>Bryan Cassady</b>Director, recommended me</small></div></a></li>
+    <li><div class="soon"><div class="plate"><img src="img/logo-abinbev.png" width="967" height="188" alt="AB InBev" style="width:15rem;height:auto"></div><div class="card"><h3>Summer Intern</h3><p>Incoming</p><p class="hit"><mark>World’s largest brewer</mark>, home of Budweiser and Corona</p></div></div></li>
+    <li><a href="#disprz"><div class="plate"><img src="img/logo-disprz.png" width="560" height="163" alt="Disprz" style="height:3.625rem;width:auto"></div><div class="card"><h3>Associate Product Manager</h3><p>Feb–May 2026</p><p class="hit"><mark>Doubled new-user NPS</mark> in the first four weeks after launch</p><small>See the full results</small></div></a></li>
+    <li><a href="#axxela"><div class="plate"><img src="img/logo-axxela.png" width="560" height="460" alt="Axxela" style="height:7rem;width:auto"></div><div class="card"><h3>Fixed Income Analyst</h3><p>Jul 2024–Apr 2025</p><p class="hit"><mark>25,000+ live trades</mark> in UK interest-rate futures</p><small>See the full results</small></div></a></li>
+    <li><a href="#jiostar"><div class="plate"><img src="img/logo-jiostar.png" width="481" height="228" alt="JioStar" style="height:5.125rem;width:auto"></div><div class="card"><h3>Ad Operations Intern</h3><p>Feb–Jun 2024</p><p class="hit"><mark>50+ campaigns</mark> supported through the IPL season, with ad delivery up 20%</p><small>See the full results</small></div></a></li>
+    <li><a href="#disprz-intern"><div class="plate"><img src="img/logo-disprz.png" width="560" height="163" alt="Disprz" style="height:3.625rem;width:auto"></div><div class="card"><h3>Product Management Intern</h3><p>Jul–Dec 2025</p><p class="hit"><mark>$200k+ in possible sales</mark> opened by profiling 30+ enterprise prospects</p><small>See the full results</small></div></a></li>
+    <li><a href="#gea"><div class="plate"><img src="img/logo-gea.png" width="298" height="298" alt="" style="height:6.5rem;width:auto"><b>Global Entrepreneurship Alliance</b></div><div class="card"><h3>Project Manager, Belgium</h3><p>Jun–Aug 2022</p><p class="hit"><mark>Six exam platforms compared</mark> on ten criteria, then negotiated</p><small>See the full results</small></div></a></li>
   </ul>
 </section>
 
@@ -135,11 +143,14 @@ h1{font:800 clamp(3.5rem,8.3vw,7.375rem)/.96 Besley,Georgia,serif;letter-spacing
 .job strong{display:block;font-size:clamp(1.6875rem,2.6vw,2.125rem);line-height:1.1;letter-spacing:-.02em}
 @media(max-width:860px){.intro,.ref,.flip,.pair{grid-template-columns:minmax(0,1fr)}.flip .paper{order:0}.ref .paper,.flip .paper,.pair .ref+.ref .paper{rotate:none}.pair .ref+.ref{margin-top:3.25rem}.ref{gap:1.625rem}.by img{width:4.25rem;height:4.25rem}}
 @media(max-width:560px){.ref,.pair .ref{gap:1.25rem;margin-top:2.5rem}.pair .ref+.ref{margin-top:2.75rem}.ref .paper{--p:1.25rem}.src{font-size:.9375rem}.big,.flip .big,.pair .big{font-size:1.375rem;line-height:1.24;margin-top:.625rem}.more{font-size:1.03125rem;line-height:1.48;margin-top:.75rem}.by{gap:.875rem;margin-top:1.125rem}.by img{width:3.625rem;height:3.625rem}.by b{font-size:1.25rem}.job{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 1.125rem;align-items:center}.job ul,.job .gea{grid-column:1/-1}.job h3:not(.gea) img{width:auto!important;height:auto!important;max-width:8rem;max-height:4.875rem}.job .gea{font-size:1.3125rem;gap:.75rem}.job .gea img{height:3.5rem!important}.job>p{font-size:1.03125rem;line-height:1.35;margin:0}.job .gea+p{grid-column:1/-1;margin-top:.5rem}.job li,.job li:first-child{margin-top:.625rem;padding-top:.625rem;line-height:1.34}.job strong{font-size:1.4375rem}}
+@media(min-width:1800px){.refs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4.5rem 3rem;margin-top:3.5rem;align-items:start}.refs .pair{display:contents}.refs .ref{grid-column:span 2;grid-template-columns:minmax(0,1fr);gap:1.875rem;margin-top:0!important}.refs>.ref:nth-child(-n+2){grid-column:span 3}.refs .paper{order:0}.refs .big{font-size:1.9375rem}}
+@media(min-width:2400px){.refs>.ref:nth-child(-n+2){grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:2.25rem;align-items:center}}
 </style>
 <main>
 <section id="letters" class="pad">
   <div class="intro"><h2>What my managers wrote</h2><p>Excerpts from their letters and LinkedIn recommendations, next to what I did in each job. The highlighting is mine.</p></div>
 
+  <div class="refs">
   <article class="ref" id="disprz">
     <figure class="paper"><p class="src">Signed experience letter, 19 May 2026</p>
       <blockquote><p class="big">“Throughout the engagement, Vinayak demonstrated <mark>strong user empathy, product thinking, analytical ability, ownership,</mark> and cross-functional collaboration.”</p>
@@ -153,7 +164,8 @@ h1{font:800 clamp(3.5rem,8.3vw,7.375rem)/.96 Besley,Georgia,serif;letter-spacing
 
   <article class="ref flip" id="disprz-intern">
     <figure class="paper"><p class="src">LinkedIn recommendation, 8 February 2026</p>
-      <blockquote><p class="big">“What truly stood out was <mark>his ownership of the project.</mark>”</p>
+      <blockquote><p class="big">“His maturity in navigating cross-functional collaboration is <mark>remarkable for someone at his stage.</mark>”</p>
+      <p class="more">“What truly stood out was <mark>his ownership of the project.</mark>”</p>
       <p class="more">“Vinayak approached it with <mark>strong project management discipline</mark> — aligning stakeholders across functions, understanding their priorities, and thoughtfully managing expectations while driving the overall engagement forward. […] I would <mark>highly recommend him to any team</mark> looking for someone who combines curiosity, ownership, and a collaborative mindset.”</p></blockquote>
       <figcaption class="by"><img src="img/siddarth.jpg" width="176" height="176" alt=""><div><b>Siddarth Chowdhary</b>VP, Products at Disprz<br><a href="https://www.linkedin.com/in/vinayak-s-658631214/details/recommendations/">See it on LinkedIn</a></div></figcaption></figure>
     <div class="job"><h3><img src="img/logo-disprz.png" width="560" height="163" alt="Disprz" style="height:3.875rem;width:auto"></h3><p>Product Management Intern<br>Jul–Dec 2025</p>
@@ -194,45 +206,53 @@ h1{font:800 clamp(3.5rem,8.3vw,7.375rem)/.96 Besley,Georgia,serif;letter-spacing
       <li><strong>1 paper</strong>supported for the ISPIM Innovation Conference in Ljubljana</li></ul></div>
   </article>
   </div>
+  </div>
 </section>
 
 <style>
 .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:1.75rem;margin-top:2.5rem}
 .s5{grid-column:span 5}.s7{grid-column:span 7}.s12{grid-column:1/-1}
 .dark{background:var(--navy);color:#fff}
-.res{font-size:clamp(2.25rem,4.2vw,3.5rem);line-height:1;letter-spacing:-.035em;font-weight:700}
 .grid h3{margin-top:.625rem}.grid h3+p{margin-top:.5rem}
-.case{display:flex;flex-direction:column}.case .co{height:4.5rem;display:flex;align-items:center;margin-bottom:1.5rem}
-.co img{width:auto;height:100%;max-width:100%;object-fit:contain;object-position:0 50%}.case .tall{flex:1 1 auto;min-height:clamp(9.375rem,20vw,16.25rem);justify-content:center}.tall img{object-position:50% 50%;height:clamp(8.75rem,21vw,16.875rem);max-height:none}.air{background:#050507}.air .ban{display:block;width:calc(100% + 2*var(--p));max-width:none;height:auto;margin:calc(-1*var(--p)) calc(-1*var(--p)) 1.375rem;-webkit-mask:linear-gradient(#000 74%,#0000);mask:linear-gradient(#000 74%,#0000)}.ban2 .art{position:relative;margin:calc(-1*var(--p)) calc(-1*var(--p)) 1.25rem}.ban2 .art img:first-child{display:block;width:100%;height:auto;-webkit-mask:linear-gradient(#000 78%,#0000);mask:linear-gradient(#000 78%,#0000)}.ban2 .tile{position:absolute;right:0;top:0;width:27%;height:auto}.air .split i{background:#5f6370}.air .split .k{background:var(--hi)}.case .viz{margin-top:auto;padding-top:1.75rem}
-.res mark,.win mark{background-image:linear-gradient(transparent 15%,var(--hi) 15% 90%,transparent 90%)}
-.tag{display:inline-block;background:var(--ink);color:#fff;font-weight:700;font-size:1.25rem;line-height:1;padding:.625rem .875rem}
-.fun p:first-child{font-weight:600}.fun i{display:block;height:2.75rem;background:#c4c9d3;margin:.5rem 0 1.25rem}.fun .k{width:max(.125rem,.5%);background:var(--ink);margin:.5rem 0 0}.fun .tag{display:table}
+.res{font-size:clamp(2rem,3.1vw,2.875rem);line-height:1.05;letter-spacing:-.035em;font-weight:700}
+.res mark{background-image:linear-gradient(transparent 8%,var(--hi) 8% 96%,transparent 96%)}
+.case{display:flex;flex-direction:column;overflow:clip}.case h3{font-size:clamp(1.25rem,1.6vw,1.4375rem);margin-top:.75rem}.case h3+p{margin-top:.625rem}
+.co{display:flex;align-items:center;height:4.5rem;margin-bottom:1.625rem}.co img{width:auto;height:100%;max-width:100%;object-fit:contain;object-position:0 50%}
+.co.big{height:7rem;margin-bottom:1.25rem}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.375rem;margin-top:auto;padding-top:1.5rem}
+.steps li{padding:.875rem .75rem .8125rem;background:#e4e8f1;font-size:1rem;line-height:1.25}
+.steps b{flex:none;display:block;margin-bottom:.1875rem;font-size:1.4375rem;line-height:1.1;letter-spacing:-.03em;white-space:nowrap}.steps li:nth-child(2){background:#bcc6dd}.steps li:nth-child(3){background:var(--navy);color:#fff}
+.air{background:#050507}.ban{position:relative;margin:calc(-1*var(--p)) calc(-1*var(--p)) 1.375rem}
+.ban img:first-child{display:block;width:100%;height:auto;aspect-ratio:3.6/1;object-fit:cover;object-position:0 45%;-webkit-mask:linear-gradient(#000 76%,#0000);mask:linear-gradient(#000 76%,#0000)}
+.ban .tile{position:absolute;right:0;top:0;width:25%;height:auto}
+.viz{margin-top:auto;padding-top:1.5rem}.note{font-size:1rem;line-height:1.4;color:var(--soft)}.dark .note{color:#ccd2e0}
 .split{display:grid;gap:.4375rem;margin-top:.75rem}
 .split li{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) 3.1em;gap:.75rem;align-items:center;line-height:1.2;font-size:1rem}
-.split i{height:1.25rem;background:#8593b8}.split .k{background:var(--hi)}.split b{text-align:right;font-variant-numeric:tabular-nums}
-.saw{display:block;width:100%;height:auto}.saw text{font-size:16px;font-weight:600;fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:6px;stroke-linejoin:round}
-.key{display:none;gap:.375rem;margin:.625rem 0 .75rem;font-size:1rem;font-weight:600;line-height:1.3}.key li{display:grid;grid-template-columns:1.75rem minmax(0,1fr);gap:.625rem}.key i{height:.1875rem;margin-top:.5625rem;background:#7d879d}.key .k{background:var(--ink);box-shadow:0 0 0 .21875rem var(--hi)}
-.note{font-size:1rem;line-height:1.4;color:var(--soft)}.dark .note{color:#ccd2e0}
-@media(max-width:860px){.s5,.s7{grid-column:1/-1}.grid{gap:1.25rem}.case .co{height:3.75rem;margin-bottom:1.125rem}}
-@media(max-width:480px){.split li{grid-template-columns:minmax(0,1fr) 3em;gap:.25rem .625rem}.split span{grid-column:1/-1}.split i{height:1rem}.saw text{font-size:29px}.saw .lbl{display:none}.key{display:grid}}
+.split i{height:1.1875rem;background:#5f6370}.split .k{background:var(--hi)}.split b{text-align:right;font-variant-numeric:tabular-nums}
+@media(min-width:861px){.tall{grid-row:span 2}.tall .ban img:first-child{aspect-ratio:3.3/1}.tall .viz{flex:1;display:flex;flex-direction:column;margin:0;padding-top:1.75rem}.tall .split{flex:1;align-content:space-between;margin-top:.875rem}.tall .split li{grid-template-columns:minmax(0,1fr) 3em;gap:.25rem .75rem}.tall .split span{grid-column:1/-1}.tall .split i{height:1.5rem}}
+.ban img.moves{aspect-ratio:3/1;object-position:50% 45%}
+@media(min-width:1241px){.side{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);padding:0}.side .ban{margin:0}.side .ban img.moves{position:absolute;inset:0;height:100%;aspect-ratio:auto;object-position:40% 50%;-webkit-mask:none;mask:none}.side .txt{padding:var(--p);align-self:center}}
+@media(max-width:860px){.ban img.moves{aspect-ratio:2.52/1}}
+@media(min-width:861px) and (max-width:1240px){.steps{grid-template-columns:minmax(0,1fr)}.steps li{display:flex;align-items:baseline;gap:.625rem;padding-block:.625rem}.steps b{margin:0}}
+@media(max-width:480px){.split li{grid-template-columns:minmax(0,1fr) 3em;gap:.25rem .625rem}.split span{grid-column:1/-1}.split i{height:1rem}.steps{grid-template-columns:minmax(0,1fr)}.steps li{display:flex;align-items:baseline;gap:.625rem;padding-block:.625rem}.steps b{margin:0}.ban img:first-child{aspect-ratio:3/1}.ban .tile{width:30%}.co{height:3.75rem;margin-bottom:1.25rem}}
+@media(max-width:860px){.s5,.s7{grid-column:1/-1}.grid{gap:1.25rem}}
 </style>
 <section id="cases" class="pad">
   <h2>Case competitions</h2>
   <div class="grid">
     <article class="paper s5 case"><div class="co"><img src="img/logo-dr-reddys.png" width="486" height="115" alt="Dr. Reddy’s"></div>
-      <p class="res"><mark>National finalist</mark></p><h3>Destination Dr. Reddy’s 3.0, Management Track</h3>
-      <p>Secured one of about 100 pre-placement interviews from nearly 20,000 MBA registrations, after clearing a Round 1 cut-off at the 98th percentile. The internship is the route into the company’s Young Leaders Program.</p>
-      <div class="viz fun"><p>Nearly 20,000 registrations</p><i></i><p class="tag">~100 PPIs</p><i class="k"></i></div></article>
-    <article class="paper dark s7 case air"><img class="ban" src="img/airtel-icreate.webp" width="1464" height="444" alt="Airtel iCREATE 2026 official banner: Ideas that move millions">
-      <p class="res">National semifinalist</p><h3>Airtel iCREATE 2026, top 160 of 11,900+</h3>
+      <p class="res"><mark>National finalist</mark></p><h3>Destination Dr. Reddy’s 3.0, top ~100 of 19,700+</h3>
+      <p>Secured a pre-placement interview (PPI). The internship is the route into the company’s Young Leaders Program.</p>
+      <ol class="steps"><li><b>19,700+</b>MBA registrations</li><li><b>98th %ile</b>Round 1 cut-off</li><li><b>~100</b>PPIs</li></ol></article>
+    <article class="paper dark s7 case air tall"><div class="ban"><img src="img/airtel-icreate.webp" width="1464" height="444" alt="Airtel iCREATE 2026 official banner: Ideas that move millions"></div>
+      <p class="res"><mark>National semifinalist</mark></p><h3>Airtel iCREATE 2026, top 160 of 11,900+</h3>
       <p>Wrote a 12-month plan to double a home broadband, TV and security business’s share of company revenue. Our survey of 50 households in eight cities put know-how and installation ahead of price as barriers, so we spent first on removing friction.</p>
-      <div class="viz"><p class="note">How we split the ₹2,500 crore budget, in ₹ crore</p><ul class="split"><li><span>Connect homes the fibre already passes</span><i style="width:100%" class=k></i><b>1,000</b></li><li><span>Home security</span><i style="width:40%"></i><b>400</b></li><li><span>One app, one bill</span><i style="width:35%"></i><b>350</b></li><li><span>Selective new fibre</span><i style="width:30%"></i><b>300</b></li><li><span>Move satellite TV homes to internet TV</span><i style="width:25%"></i><b>250</b></li><li><span>Fixed wireless for gaps</span><i style="width:10%"></i><b>100</b></li><li><span>Brand</span><i style="width:10%"></i><b>100</b></li></ul></div></article>
-    <article class="paper s7 case ban2"><div class="art"><img src="img/axis-moves.webp" width="1499" height="595" alt="MOVES competition artwork: a man running up a bar chart towards a trophy"><img class="tile" src="img/logo-axis-tile.png" width="640" height="238" alt="Axis Bank"></div>
-      <p class="res">Campus finalist</p><h3>Axis Bank MOVES 2026, 1 of 11 teams</h3>
-      <p>Pitched Project Vivek for the bank of 2035: record why experienced bankers make each judgement call, check how it turned out, and make that reasoning available to every colleague. More than 21,000 teams entered nationally.</p>
-      <div class="viz"><svg class="saw" viewBox="0 0 640 214" role="img" aria-label="Concept chart. Today the bank’s judgement resets each time a senior banker leaves. With Project Vivek it keeps rising."><path d="M8 8v176h624" fill="none" stroke="#a3a8a7" stroke-width="2"/><path d="M8 150 L620 26" stroke="#e4f53a" stroke-width="15"/><path d="M8 150 L620 26" stroke="#131b31" stroke-width="3"/><path d="M8 176 96 124v44l92-50v47l92-52v50l92-54v50l92-53v48l92-52v46l64-34" fill="none" stroke="#7d879d" stroke-width="3"/><text class="lbl" x="300" y="46" text-anchor="end">With Project Vivek</text><text class="lbl" x="634" y="172" text-anchor="end">Today: resets when a senior banker leaves</text><text x="8" y="208" style="font-weight:400">2026</text><text x="632" y="208" text-anchor="end" style="font-weight:400">2035</text></svg><ul class="key"><li><i class="k"></i>With Project Vivek</li><li><i></i>Today: resets when a senior banker leaves</li></ul><p class="note">The concept from our pitch, not measured data</p></div></article>
-    <article class="paper s5 case"><div class="co tall"><img src="img/logo-dabur.png" width="355" height="315" alt="Dabur"></div>
-      <p class="res">National semifinalist</p><h3>Dabur Verve 2026, top 70</h3><p>Dabur India’s case competition for business schools.</p></article>
+      <div class="viz"><p class="note">How we split the ₹2,500 crore budget, in ₹ crore</p><ul class="split"><li><span>Connect homes the fibre already passes</span><i style="width:100%" class=k></i><b>1,000</b></li><li><span>Home security</span><i style="width:40%"></i><b>400</b></li><li><span>One app, one bill</span><i style="width:35%"></i><b>350</b></li><li><span>Selective new fibre</span><i style="width:30%"></i><b>300</b></li><li><span>Move satellite TV homes to internet TV</span><i style="width:25%"></i><b>250</b></li><li><span>Fixed wireless for gaps</span><i style="width:10%"></i><b>100</b></li><li><span>Brand</span><i style="width:10%"></i><b>100</b></li></ul></div></article>
+    <article class="paper s5 case"><div class="co big"><img src="img/logo-dabur.png" width="355" height="315" alt="Dabur"></div>
+      <p class="res"><mark>National semifinalist</mark></p><h3>Dabur Verve 2026, top 70</h3><p>Dabur India’s case competition for business schools.</p></article>
+    <article class="paper s12 case side"><div class="ban"><img class="moves" src="img/axis-moves.webp" width="1499" height="595" alt="MOVES competition artwork: a man running up a bar chart towards a trophy"><img class="tile" src="img/logo-axis-tile.png" width="640" height="238" alt="Axis Bank"></div>
+      <div class="txt"><p class="res"><mark>Campus finalist</mark></p><h3>Axis Bank MOVES 2026, 1 of 11 teams</h3>
+      <p>Pitched Project Vivek for the bank of 2035: record why experienced bankers make each judgement call, check how it turned out, and make that reasoning available to every colleague. More than 21,000 teams entered nationally.</p></div></article>
   </div>
 </section>
 
@@ -264,6 +284,7 @@ h1{font:800 clamp(3.5rem,8.3vw,7.375rem)/.96 Besley,Georgia,serif;letter-spacing
 @media(max-width:860px){.s6{grid-column:1/-1}}
 .fin>*{grid-column:1/-1;display:flex;flex-direction:column}.fin .cos{margin-top:auto;padding-top:1.25rem}.fin>.dark{container-type:inline-size}.fin .eq{font-size:min(1.9375rem,8.4cqi);margin-bottom:auto;padding-bottom:1.625rem}
 @media(min-width:1000px){.fin{grid-template-columns:minmax(0,2.2fr) minmax(0,1fr)}.fin>*{grid-column:auto}}@media(min-width:1240px){.fin{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr)}}
+@media(min-width:1800px){.pj .s5,.pj .s7{grid-column:span 6}.pj .fin>*{grid-column:auto}.fin{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}.tata .esg{max-width:28vw}.shot img{aspect-ratio:2/1}}
 </style>
 <section id="projects" class="pad pj">
   <h2>Projects</h2>
@@ -309,49 +330,27 @@ h1{font:800 clamp(3.5rem,8.3vw,7.375rem)/.96 Besley,Georgia,serif;letter-spacing
 </section>
 
 <style>
-#leadership{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:1.75rem 3.5rem;max-width:85.25rem;margin:auto}
-#leadership>*{margin:0;max-width:none}
-.posts li{display:grid;grid-template-columns:5.25rem minmax(0,1fr) minmax(0,1.25fr);gap:.25rem 1.75rem;padding-block:1.5rem;border-top:.125rem solid var(--ink)}
-.posts h3{font-size:clamp(1.4375rem,2.3vw,1.875rem);letter-spacing:-.02em}.posts small{display:block;font-size:1rem;font-weight:400;letter-spacing:0;color:var(--soft);margin-top:.3125rem}
-@media(max-width:860px){#leadership,.posts li,.posts .two{grid-template-columns:minmax(0,1fr)!important}.posts li{gap:.75rem}.posts .em{height:4rem}}
-.posts .em{width:5.25rem;height:5.25rem;display:grid;grid-template-rows:minmax(0,1fr);place-items:center}.posts .em img{width:100%;height:100%;object-fit:contain}
-.posts .em+div{align-self:start}.vol{margin-top:.625rem;font-size:1.375rem}.posts .two{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}
+.posts{margin-top:2.25rem}
+.posts li{display:grid;grid-template-columns:8.5rem minmax(0,1.1fr) minmax(0,1.2fr) 13rem;gap:.25rem 2.25rem;align-items:center;padding-block:1.5rem;border-top:.125rem solid var(--ink)}
+.posts h3{font-size:clamp(1.4375rem,2.1vw,1.875rem);letter-spacing:-.02em}.posts small{display:block;font-size:1.0625rem;font-weight:400;letter-spacing:0;color:var(--soft);margin-top:.3125rem}
+.posts .em{height:6rem;display:grid;grid-template-rows:minmax(0,1fr);place-items:center}.posts .em img{width:100%;height:100%;object-fit:contain}
+.posts .fig{line-height:1.35;color:var(--soft)}.posts strong{display:block;font-size:clamp(1.625rem,2.2vw,2.125rem);line-height:1.1;letter-spacing:-.03em;color:var(--ink);white-space:nowrap}
+@media(max-width:1080px){.posts li{grid-template-columns:7rem minmax(0,1fr) 12rem;column-gap:1.75rem}.posts .em,.posts .fig{grid-row:1/3}.posts .em{align-self:start}.posts .fig{grid-column:3}.posts li>p:not(.fig){grid-column:2;margin-top:.5rem}}
+@media(max-width:700px){.posts li{grid-template-columns:5.5rem minmax(0,1fr);gap:.875rem 1.125rem}.posts .em{grid-row:auto;height:4.5rem;align-self:center}.posts li>p:not(.fig),.posts .fig{grid-column:1/-1;grid-row:auto;margin:0}.posts .fig{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .625rem}.posts strong{font-size:1.5rem}}
 </style>
 <section id="leadership" class="pad">
   <h2>Leadership</h2>
   <ul class="posts">
-    <li><div class="em"><img src="img/logo-xlri.png" width="300" height="373" alt="XLRI crest"></div><h3>XLRI Placement Committee<small>Junior Executive, 2026–present</small></h3><p>Chosen after seven rounds for a team of 20. We are jointly responsible for final placements for 573 students, and run about 100 talks, competitions and company presentations.</p></li>
-    <li><div class="em"><img src="img/logo-bits-su.png" width="283" height="324" alt="BITS Pilani Student Union logo"></div><h3>Students’ Union, BITS Pilani<small>Senior Executive, 2022</small></h3><p>Allocated more than ₹50 lakh across three festivals, raised over ₹10 lakh from merchandise, and negotiated 400+ extra facility hours a week for 5,000 students.</p></li>
-    <li><div class="em"><img src="img/logo-bits.png" width="320" height="321" alt="BITS Pilani seal"></div><h3>Anti-Ragging Representative, BITS Pilani<small>2022</small></h3><p>One of four chosen from 1,000+ candidates. Cut case processing time by 20% across 40 cases.</p></li>
-    <li class="two"><h3>Life skills programme<small>2026</small></h3><p>Taught five sessions on time management and sustainability to 150+ students.</p></li>
-    <li class="two"><h3>Sapling drive<small>2026</small></h3><p>Planted 50 saplings with a team of 25 volunteers.</p></li>
+    <li><div class="em"><img src="img/logo-xlri.png" width="300" height="373" alt="XLRI crest"></div><h3>XLRI Placement Committee<small>Junior Executive, 2026–present</small></h3><p>Chosen after seven rounds for a team of 20, jointly responsible for final placements. We also run about 100 talks, competitions and company presentations.</p><p class="fig"><strong>573 students</strong>in final placements</p></li>
+    <li><div class="em"><img src="img/logo-bits-su.png" width="283" height="324" alt="BITS Pilani Student Union logo"></div><h3>Students’ Union<small>Senior Executive, BITS Pilani, 2022</small></h3><p>Raised over ₹10 lakh from merchandise, and negotiated 400+ extra facility hours a week for 5,000 students.</p><p class="fig"><strong>₹50 lakh+</strong>allocated across three festivals</p></li>
+    <li><div class="em"><img src="img/logo-bits.png" width="320" height="321" alt="BITS Pilani seal"></div><h3>Anti-Ragging Representative<small>BITS Pilani, 2022</small></h3><p>Cut case processing time by 20% across 40 cases.</p><p class="fig"><strong>1 of 4</strong>chosen from 1,000+ candidates</p></li>
+    <li><div class="em"><img src="img/logo-sigma-oikos.png" width="363" height="108" alt="SIGMA-oikos logo"></div><h3>Life skills programme<small>SIGMA-oikos, 2026</small></h3><p>Five sessions on time management and sustainability.</p><p class="fig"><strong>150+ students</strong>taught</p></li>
   </ul>
 </section>
 
 <style>
-.win{rotate:.35deg}
-.winner p:first-child{font-size:clamp(2.375rem,8.2vw,6.75rem);line-height:1;letter-spacing:-.045em;font-weight:700}
-.winner p:nth-child(2){font-size:clamp(1.1875rem,2vw,1.5625rem);margin-top:.875rem}
-.awards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.625rem 2rem;margin-top:clamp(1.875rem,4vw,3.25rem);padding-top:1.5rem;border-top:.0625rem solid var(--line)}
-.awards div{display:grid;grid-template-rows:5.75rem auto 1fr;gap:.375rem}.awards .lo{height:4.875rem;width:auto;align-self:start}.awards dd{grid-row:2}.awards dt{grid-row:3}
-.winner{display:flex;align-items:center;gap:clamp(1.25rem,3vw,2.5rem)}.winner img{width:clamp(4.625rem,10vw,8rem);height:auto;flex:none}
-.awards dd{font-size:clamp(1.75rem,2.7vw,2.25rem);line-height:1;letter-spacing:-.03em;font-weight:700}.awards dt{font-size:1rem;line-height:1.4}
-@media(max-width:900px){.awards{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.awards{grid-template-columns:minmax(0,1fr)}.win{rotate:none}}
-</style>
-<section id="recognition" class="pad">
-  <h2>Recognition</h2>
-  <div class="paper win" style="margin-top:2.5rem"><div class="winner"><img src="img/logo-bits.png" width="320" height="321" alt="BITS Pilani seal"><div><p><mark>Top of the class</mark></p><p>in Analytics for Supply Chain at BITS Pilani, with an A grade, 2023</p></div></div>
-  <dl class="awards">
-    <div><svg class="lo" viewBox="0 0 24 24" role="img" aria-label="Chess.com logo"><path fill="#5d9948" d="M12 0a3.85 3.85 0 0 0-3.875 3.846A3.84 3.84 0 0 0 9.73 6.969l-2.79 1.85c0 .622.144 1.114.434 1.649H9.83c-.014.245-.014.549-.014.925 0 .025.003.048.006.071-.064 1.353-.507 3.472-3.62 5.842-.816.625-1.423 1.495-1.806 2.533a.33.33 0 0 0-.045.084 8.124 8.124 0 0 0-.39 2.516c0 .1.216 1.561 8.038 1.561s8.038-1.46 8.038-1.561c0-2.227-.824-4.048-2.24-5.133-4.034-3.08-3.586-5.74-3.644-6.838h2.458c.29-.535.434-1.027.434-1.649l-2.79-1.836a3.86 3.86 0 0 0 1.604-3.123A3.873 3.873 0 0 0 13.445.275c-.004-.002-.01.004-.015.004A3.76 3.76 0 0 0 12 0Z"/></svg><dt>in blitz chess on chess.com, with a peak rating of 1887</dt><dd>99th percentile</dd></div>
-    <div><img class="lo" src="img/logo-aditya-birla.png" width="432" height="256" alt="Aditya Birla Group logo"><dt>of 588 at XLRI, nominated for the Aditya Birla Scholarship, 2026</dt><dd>Top 20</dd></div>
-    <div><img class="lo" src="img/logo-xlri.png" width="300" height="373" alt="XLRI crest"><dt>percentile in XAT 2026, the XLRI entrance test. Also 99.64 in CAT 2025 verbal.</dt><dd>99.67</dd></div>
-    <div><img class="lo" src="img/logo-iisc.png" width="428" height="379" alt="IISc Bangalore seal"><dt>all-India rank in KVPY 2019, a national science fellowship run by IISc Bangalore</dt><dd>878</dd></div>
-  </dl></div>
-</section>
-
-<style>
 .hall{display:block;width:100%;height:auto;min-height:11.875rem;object-fit:cover;border:.75rem solid #fff;box-shadow:var(--up);rotate:-.5deg}
-.cv{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:2.25rem 3.5rem;width:min(92%,67.5rem);margin-top:clamp(-4.5rem,-5vw,-1.75rem)!important}
+.cv{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:2.25rem 3.5rem;width:min(92%,calc(var(--w)*.885));margin-top:clamp(-4.5rem,-5vw,-1.75rem)!important}
 .cv h2{font-size:clamp(1.75rem,3vw,2.375rem);margin-bottom:.875rem}
 .cv li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 1.25rem;padding-block:.6875rem;border-top:.0625rem solid var(--line)}
 .cv b{display:block;font-size:1.125rem}.cv span:last-child{color:var(--soft)}
@@ -374,23 +373,23 @@ h1{font:800 clamp(3.5rem,8.3vw,7.375rem)/.96 Besley,Georgia,serif;letter-spacing
 </main>
 
 <style>
-#contact{background:var(--ink);color:#fff;padding-bottom:3.5rem}
-#contact .btn{color:#fff;border-color:#fff;min-height:2.875rem;padding:0 1.125rem;font-size:1rem}#contact .btn:hover{background:#fff;color:var(--ink)}
-.mail{margin-top:2rem}
-.mail li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 1.5rem;padding-block:1.125rem;border-top:.0625rem solid #4d5876}
-.mail a{font-size:clamp(1.3125rem,4.2vw,3.125rem);font-weight:700;letter-spacing:-.03em;line-height:1.2;text-decoration-thickness:.125rem;overflow-wrap:anywhere}
+#contact{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem 3rem;background:var(--ink);color:#fff;padding:1.75rem max(var(--gut),calc((100% - var(--w))/2))}
+#contact>*{margin:0;max-width:none}#contact h2{font-size:1.75rem;letter-spacing:-.02em}
+.mail{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 2.25rem}
+.mail li{display:flex;align-items:center;gap:.75rem}
+.mail a{font-size:1.1875rem;font-weight:600;line-height:2.75rem;text-decoration-thickness:.0625rem;overflow-wrap:anywhere}
+#contact .btn{min-height:2.25rem;padding:0 .75rem;border:.0625rem solid #8d97b3;color:#fff;font-size:.9375rem;font-weight:600}#contact .btn:hover{background:#fff;color:var(--ink)}
 #contact :focus-visible{outline-color:#fff}
-footer{background:var(--ink);color:#fff;padding:0 var(--gut) 1.75rem;font-weight:700;font-size:1.125rem}footer p{max-width:76.25rem;margin:auto}
+@media(max-width:700px){#contact{padding-top:1.5rem}.mail{display:grid;gap:.25rem;width:100%}.mail li{justify-content:space-between}#contact .btn{min-height:2.75rem}}
 </style>
-<section id="contact" class="pad">
+<section id="contact">
   <h2>Contact</h2>
   <ul class="mail">
-    <li><a href="mailto:vinayakssk7@gmail.com">vinayakssk7@gmail.com</a><button class="btn" type="button" data-copy="vinayakssk7@gmail.com">Copy email</button></li>
-    <li><a href="mailto:b26477@astra.xlri.ac.in">b26477@astra.xlri.ac.in</a><button class="btn" type="button" data-copy="b26477@astra.xlri.ac.in">Copy email</button></li>
-    <li><a href="https://www.linkedin.com/in/vinayak-s-658631214/">LinkedIn profile</a></li>
+    <li><a href="mailto:vinayakssk7@gmail.com">vinayakssk7@gmail.com</a><button class="btn" type="button" data-copy="vinayakssk7@gmail.com" aria-label="Copy vinayakssk7@gmail.com">Copy</button></li>
+    <li><a href="mailto:b26477@astra.xlri.ac.in">b26477@astra.xlri.ac.in</a><button class="btn" type="button" data-copy="b26477@astra.xlri.ac.in" aria-label="Copy b26477@astra.xlri.ac.in">Copy</button></li>
+    <li><a href="https://www.linkedin.com/in/vinayak-s-658631214/">LinkedIn</a></li>
   </ul>
 </section>
-<footer><p>XLRI</p></footer>
 <script>
 {
   const pts = document.getElementById('best').getAttribute('points').split(' ').map(p => p.split(','));
@@ -407,7 +406,8 @@ footer{background:var(--ink);color:#fff;padding:0 var(--gut) 1.75rem;font-weight
   // job carousel: native scroll, buttons move one card
   const tr = document.getElementById('track'), bs = [...document.querySelectorAll('[data-go]')];
   const step = d => { const c = tr.children, w = c[1].offsetLeft - c[0].offsetLeft; tr.scrollBy({ left: d * w, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); };
-  const ends = () => { bs[0].disabled = tr.scrollLeft < 8; bs[1].disabled = tr.scrollLeft > tr.scrollWidth - tr.clientWidth - 8; };
+  const ar = document.querySelector('.arrows');
+  const ends = () => { ar.hidden = tr.scrollWidth <= tr.clientWidth + 8; bs[0].disabled = tr.scrollLeft < 8; bs[1].disabled = tr.scrollLeft > tr.scrollWidth - tr.clientWidth - 8; };
   for (const b of bs) b.addEventListener('click', () => step(+b.dataset.go));
   tr.addEventListener('keydown', e => { if (e.target === tr && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) { e.preventDefault(); step(e.key === 'ArrowRight' ? 1 : -1); } });
   tr.addEventListener('scroll', ends, { passive: true }); new ResizeObserver(ends).observe(tr); ends();
@@ -420,8 +420,8 @@ footer{background:var(--ink);color:#fff;padding:0 var(--gut) 1.75rem;font-weight
   for (const b of document.querySelectorAll('[data-copy]')) b.addEventListener('click', async () => {
     let ok = true;
     try { await navigator.clipboard.writeText(b.dataset.copy); } catch { ok = false; }
-    b.textContent = ok ? 'Copied' : 'Select the address to copy it';
-    setTimeout(() => { b.textContent = 'Copy email'; }, 2500);
+    b.textContent = ok ? 'Copied' : 'Select to copy';
+    setTimeout(() => { b.textContent = 'Copy'; }, 2500);
   });
 }
 </script>
